@@ -4,8 +4,6 @@ Storefront: shop app (templates + static).  CMS: Django admin themed with Unfold
 """
 from pathlib import Path
 
-from django.templatetags.static import static
-from django.urls import reverse_lazy
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -91,7 +89,7 @@ UNFOLD = {
     "SITE_URL": "/",
     "SITE_SYMBOL": "storefront",
     "SITE_FAVICONS": [
-        {"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("shop/favicon.svg")},
+        {"rel": "icon", "type": "image/svg+xml", "href": "/static/shop/favicon.svg"},
     ],
     "SHOW_HISTORY": True,
     "SHOW_VIEW_ON_SITE": True,
@@ -120,17 +118,17 @@ UNFOLD = {
                 "title": "Store",
                 "separator": True,
                 "items": [
-                    {"title": "Dashboard", "icon": "dashboard", "link": reverse_lazy("admin:index")},
-                    {"title": "Products", "icon": "inventory_2", "link": reverse_lazy("admin:shop_product_changelist")},
-                    {"title": "Categories", "icon": "category", "link": reverse_lazy("admin:shop_category_changelist")},
-                    {"title": "Banners & offers", "icon": "view_carousel", "link": reverse_lazy("admin:shop_banner_changelist")},
+                    {"title": "Dashboard", "icon": "dashboard", "link": "/admin/"},
+                    {"title": "Products", "icon": "inventory_2", "link": "/admin/shop/product/"},
+                    {"title": "Categories", "icon": "category", "link": "/admin/shop/category/"},
+                    {"title": "Banners & offers", "icon": "view_carousel", "link": "/admin/shop/banner/"},
                     {
                         "title": "Orders",
                         "icon": "receipt_long",
-                        "link": reverse_lazy("admin:shop_order_changelist"),
+                        "link": "/admin/shop/order/",
                         "badge": "shop.dashboard.pending_orders_badge",
                     },
-                    {"title": "Store settings", "icon": "settings", "link": reverse_lazy("admin:shop_storesettings_changelist")},
+                    {"title": "Store settings", "icon": "settings", "link": "/admin/shop/storesettings/"},
                 ],
             },
             {
@@ -138,7 +136,7 @@ UNFOLD = {
                 "separator": True,
                 "items": [
                     {"title": "View storefront", "icon": "open_in_new", "link": "/"},
-                    {"title": "Export store data (JSON)", "icon": "download", "link": reverse_lazy("export_data")},
+                    {"title": "Export store data (JSON)", "icon": "download", "link": "/admin/export/"},
                 ],
             },
             {
@@ -146,8 +144,8 @@ UNFOLD = {
                 "separator": True,
                 "collapsible": True,
                 "items": [
-                    {"title": "Users", "icon": "person", "link": reverse_lazy("admin:auth_user_changelist")},
-                    {"title": "Groups", "icon": "group", "link": reverse_lazy("admin:auth_group_changelist")},
+                    {"title": "Users", "icon": "person", "link": "/admin/auth/user/"},
+                    {"title": "Groups", "icon": "group", "link": "/admin/auth/group/"},
                 ],
             },
         ],
