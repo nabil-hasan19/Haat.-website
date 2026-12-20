@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Haat — E-Commerce Shopping Website (Django)
 
 A responsive e-commerce website built with **Django**, using **Unfold** as the admin panel / CMS.
@@ -58,3 +59,6 @@ To reset the store to the sample data: `python manage.py seed_store --reset`
 - Any change made in the admin appears on the storefront on the next page load.
 
 The original plain HTML/CSS/JS version (`index.html`, `style.css`, `script.js` in this folder) is kept as the design reference.
+=======
+# Haat.-website
+>>>>>>> a09ed940df6b7f2bd89bfc00eab2570cbd8675b6
