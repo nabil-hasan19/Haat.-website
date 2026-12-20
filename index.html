@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haat — E-Commerce Shopping Website</title>
+<meta name="description" content="Haat is a modern, responsive e-commerce shopping website. Explore products, view details, discover new arrivals and special offers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f4c4a'/><text x='50' y='68' font-size='58' font-family='Georgia' font-weight='bold' fill='%23f2a93b' text-anchor='middle'>H</text></svg>">
+</head>
+<body>
+<div id="storeView">
+  <div class="announce" id="announce"></div>
+  <header class="topbar">
+    <a href="#" class="logo" id="logo">Haat<span>.</span></a>
+    <label class="searchbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search products, categories…" aria-label="Search products">
+    </label>
+    <nav class="topnav">
+      <a href="#new">New arrivals</a><a href="#shop">Shop</a><a href="#about">About</a>
+      <button class="icon-btn" id="wishBtn" aria-label="Wishlist" title="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 3.9-3.5 7.2-8.5 11.2Z"/></svg>
+        <span class="count" id="wishCount">0</span>
+      </button>
+      <button class="cart-btn" id="cartBtn">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg>
+        Cart <span id="cartCount">0</span>
+      </button>
+      <button class="admin-link" id="adminBtn" title="Admin panel">Admin</button>
+    </nav>
+  </header>
+
+  <section class="hero" aria-label="Special offers">
+    <div id="slides"></div>
+    <button class="arrow left" id="prev" aria-label="Previous offer">‹</button>
+    <button class="arrow right" id="next" aria-label="Next offer">›</button>
+    <div id="dots" class="dots"></div>
+  </section>
+
+  <section class="perks" aria-label="Why shop with us">
+    <div><strong>🚚 Fast delivery</strong><span>Inside Dhaka in 24–48 hours</span></div>
+    <div><strong>💵 Cash on delivery</strong><span>Pay when your order arrives</span></div>
+    <div><strong>↩️ Easy returns</strong><span>7-day hassle-free return policy</span></div>
+    <div><strong>🛡️ Quality checked</strong><span>Every product verified before dispatch</span></div>
+  </section>
+
+  <main>
+    <section id="new" class="section">
+      <div class="section-head">
+        <div><p class="eyebrow">Just landed</p><h2>New arrivals</h2></div>
+        <a class="see-all" href="#shop">See all products →</a>
+      </div>
+      <div id="newGrid" class="grid"></div>
+    </section>
+
+    <section id="shop" class="section">
+      <div class="section-head">
+        <div><p class="eyebrow">Browse the collection</p><h2>All products</h2></div>
+        <label class="sortbox">Sort
+          <select id="sort" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="new">Newest first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name A–Z</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </label>
+      </div>
+      <div id="filters" class="filters"></div>
+      <p class="result-count" id="resultCount"></p>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty" hidden>
+        <p class="empty-icon">🔍</p><h3>No products found</h3>
+        <p>Try a different search word or category.</p>
+        <button class="btn ghost" id="clearFilters">Clear search &amp; filters</button>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div>
+        <p class="eyebrow">About Haat</p>
+        <h2>A simpler way to shop online in Bangladesh</h2>
+        <p>Haat brings everyday essentials, fashion, electronics and home products into one clean, easy-to-use store. Browse new arrivals, compare prices, read product details and place your order in minutes — with cash on delivery and friendly support.</p>
+        <div class="about-stats">
+          <div><strong id="statProducts">0</strong><span>Products</span></div>
+          <div><strong id="statCats">0</strong><span>Categories</span></div>
+          <div><strong>64</strong><span>Districts served</span></div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>Need help with an order?</h3>
+        <p>📞 <span id="contactPhone">+880 1700-000000</span></p>
+        <p>✉️ <span id="contactEmail">support@haat.com.bd</span></p>
+        <p>🕘 Sat–Thu, 9 AM – 9 PM</p>
+        <p>📍 Dhaka, Bangladesh</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <div><p class="logo foot-logo" id="footLogo">Haat<span>.</span></p><p id="footTagline">Modern online shopping, made simple.</p></div>
+      <div><h4>Shop</h4><a href="#new">New arrivals</a><a href="#shop">All products</a><a href="#about">About us</a></div>
+      <div><h4>Help</h4><a href="#about">Contact</a><a href="#about">Delivery info</a><a href="#about">Returns</a></div>
+      <div><h4>Admin</h4><a href="#" id="footAdmin">Admin panel</a><a href="#shop">Manage products</a></div>
+    </div>
+    <p class="copyright">© 2026 <span id="footName">Haat</span> — E-Commerce Shopping Website by Nabil Hasan. <span id="footDelivery"></span></p>
+  </footer>
+</div>
+
+<div id="adminView" hidden>
+  <aside class="admin-side">
+    <p class="logo admin-logo" id="adminLogo">Haat<span>.</span></p>
+    <p class="admin-sub">Admin panel</p>
+    <nav id="adminNav">
+      <button data-tab="dashboard" class="on">📊 Dashboard</button>
+      <button data-tab="products">📦 Products</button>
+      <button data-tab="add">➕ Add product</button>
+      <button data-tab="banners">🖼️ Banners &amp; offers</button>
+      <button data-tab="orders">🧾 Orders <span class="pill" id="orderPill">0</span></button>
+      <button data-tab="settings">⚙️ Store settings</button>
+    </nav>
+    <div class="admin-side-foot">
+      <button id="backToStore">← View store</button>
+      <button id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-head">
+      <div><h2 id="adminTitle">Dashboard</h2><p id="adminSubtitle">Welcome back, Admin. Here is your store at a glance.</p></div>
+      <button class="btn small" id="quickAdd">+ Add product</button>
+    </header>
+
+    <section class="admin-tab" id="tab-dashboard">
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="admin-cols">
+        <div class="panel"><h3>Products by category</h3><div id="catBars"></div></div>
+        <div class="panel"><h3>Low stock alert</h3><div id="lowStock"></div></div>
+      </div>
+      <div class="panel"><h3>Recent orders</h3><div id="recentOrders"></div></div>
+    </section>
+
+    <section class="admin-tab" id="tab-products" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>All products (<span id="adminProductCount">0</span>)</h3>
+          <input id="adminSearch" type="search" placeholder="Search products…" aria-label="Search products in admin">
+        </div>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Badges</th><th class="right">Actions</th></tr></thead>
+          <tbody id="adminProductRows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="admin-tab" id="tab-add" hidden>
+      <form class="panel form" id="productForm">
+        <h3 id="productFormTitle">Add a new product</h3>
+        <input type="hidden" id="f-id">
+        <div class="form-grid">
+          <label>Product name *<input id="f-name" required placeholder="e.g. Wireless Headphones"></label>
+          <label>Category *<input id="f-cat" required list="catList" placeholder="e.g. Electronics"><datalist id="catList"></datalist></label>
+          <label>Price (৳) *<input id="f-price" type="number" min="1" required placeholder="3200"></label>
+          <label>Old price (৳, optional)<input id="f-old" type="number" min="0" placeholder="4000"></label>
+          <label>Stock quantity<input id="f-stock" type="number" min="0" value="20"></label>
+          <label>Rating (0–5)<input id="f-rating" type="number" min="0" max="5" step="0.1" value="4.5"></label>
+          <label class="wide">Image URL (optional — leave empty to use the icon below)<input id="f-img" type="url" placeholder="https://example.com/product.jpg"></label>
+          <label>Icon (emoji)<input id="f-icon" maxlength="4" value="🛍️"></label>
+          <label>Card background colour<input id="f-color" type="color" value="#dff1ef"></label>
+          <label class="wide">Description<textarea id="f-desc" rows="3" placeholder="Short, clear product description…"></textarea></label>
+          <label class="check"><input id="f-new" type="checkbox"> Show in “New arrivals”</label>
+          <label class="check"><input id="f-featured" type="checkbox"> Featured product</label>
+        </div>
+        <div class="form-actions">
+          <div class="preview" id="productPreview"></div>
+          <button type="button" class="btn ghost" id="cancelEdit" hidden>Cancel editing</button>
+          <button type="submit" class="btn" id="saveProductBtn">Add product</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-tab" id="tab-banners" hidden>
+      <div class="panel">
+        <div class="panel-head"><h3>Promotional banners</h3><button class="btn small" id="addBannerBtn">+ Add banner</button></div>
+        <div id="bannerList"></div>
+      </div>
+      <form class="panel form" id="bannerForm" hidden>
+        <h3 id="bannerFormTitle">Add banner</h3>
+        <input type="hidden" id="b-id">
+        <div class="form-grid">
+          <label>Headline *<input id="b-title" required placeholder="Winter Sale: up to 40% off"></label>
+          <label>Button text<input id="b-btn" value="Shop now"></label>
+          <label class="wide">Supporting text<input id="b-text" placeholder="Short offer description…"></label>
+          <label>Icon (emoji)<input id="b-icon" maxlength="4" value="🎉"></label>
+          <label>Background colour<input id="b-color" type="color" value="#0f4c4a"></label>
+          <label class="wide">Background image URL (optional)<input id="b-img" type="url" placeholder="https://example.com/banner.jpg"></label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn ghost" id="cancelBanner">Cancel</button>
+          <button type="submit" class="btn">Save banner</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-tab" id="tab-orders" hidden>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Customer orders</h3>
+          <select id="orderFilter" aria-label="Filter orders by status">
+            <option value="All">All statuses</option><option>Pending</option><option>Confirmed</option>
+            <option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+          </select>
+        </div>
+        <div id="orderList"></div>
+      </div>
+    </section>
+
+    <section class="admin-tab" id="tab-settings" hidden>
+      <form class="panel form" id="settingsForm">
+        <h3>Store information</h3>
+        <div class="form-grid">
+          <label>Store name<input id="s-name"></label>
+          <label>Tagline<input id="s-tagline"></label>
+          <label class="wide">Announcement bar text<input id="s-announce"></label>
+          <label>Contact phone<input id="s-phone"></label>
+          <label>Contact email<input id="s-email" type="email"></label>
+          <label>Delivery charge (৳)<input id="s-delivery" type="number" min="0"></label>
+          <label>Free delivery over (৳)<input id="s-free" type="number" min="0"></label>
+          <label>Admin password<input id="s-password" type="text" autocomplete="off"></label>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn">Save settings</button></div>
+      </form>
+      <div class="panel danger-zone">
+        <h3>Data</h3>
+        <p>All products, banners, orders and settings are saved in this browser (localStorage), so admin changes appear on the store instantly — no backend needed for this frontend project.</p>
+        <div class="form-actions left">
+          <button class="btn ghost" id="exportBtn">⬇ Export store data (JSON)</button>
+          <button class="btn danger" id="resetBtn">Reset to sample data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="detail"><button class="close" data-close aria-label="Close">×</button><div id="detailBody"></div></dialog>
+
+<dialog id="loginDialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <form id="loginForm" class="login-form">
+    <p class="logo">Haat<span>.</span></p>
+    <h3>Admin login</h3>
+    <p class="muted">Manage products, banners, orders and store settings.</p>
+    <label>Username<input id="loginUser" value="admin" autocomplete="username" required></label>
+    <label>Password<input id="loginPass" type="password" placeholder="Enter admin password" autocomplete="current-password" required></label>
+    <p class="hint">Demo login for presentation — username <strong>admin</strong>, password <strong>admin123</strong> (changeable in Store settings).</p>
+    <p class="error" id="loginError" hidden>Wrong username or password. Please try again.</p>
+    <button class="btn block" type="submit">Log in to admin panel</button>
+  </form>
+</dialog>
+
+<dialog id="checkoutDialog">
+  <button class="close" data-close aria-label="Close">×</button>
+  <form id="checkoutForm" class="login-form">
+    <h3>Checkout</h3>
+    <p class="muted" id="checkoutSummary"></p>
+    <label>Your name *<input id="c-name" required placeholder="Full name"></label>
+    <label>Phone number *<input id="c-phone" required placeholder="01XXXXXXXXX" pattern="[0-9+ -]{10,15}"></label>
+    <label>Delivery address *<textarea id="c-address" required rows="2" placeholder="House, road, area, district"></textarea></label>
+    <label>Payment method
+      <select id="c-payment"><option>Cash on Delivery</option><option>bKash</option><option>Nagad</option><option>Card</option></select>
+    </label>
+    <button class="btn block" type="submit">Place order</button>
+  </form>
+</dialog>
+
+<dialog id="successDialog">
+  <div class="success">
+    <p class="success-icon">✅</p>
+    <h3>Order placed successfully!</h3>
+    <p id="successText"></p>
+    <button class="btn" data-close>Continue shopping</button>
+  </div>
+</dialog>
+
+<aside id="cart" class="cart" aria-label="Shopping cart">
+  <div class="cart-head"><h3>Your cart</h3><button class="close" id="cartClose" aria-label="Close cart">×</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-foot">
+    <p><span>Subtotal</span><strong id="subTotal">৳0</strong></p>
+    <p><span>Delivery</span><strong id="deliveryFee">৳0</strong></p>
+    <p class="grand"><span>Total</span><strong id="total">৳0</strong></p>
+    <p class="free-note" id="freeNote"></p>
+    <button id="checkout" class="btn block">Proceed to checkout</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

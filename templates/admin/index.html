@@ -1,0 +1,83 @@
+{% extends 'admin/base.html' %}
+{% load i18n unfold %}
+
+{% block title %}Dashboard | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-6">
+
+    <div class="flex flex-col gap-1">
+        {% component "unfold/components/title.html" %}Welcome back, {{ request.user.get_short_name|default:request.user.username }} 👋{% endcomponent %}
+        {% component "unfold/components/text.html" %}Here is your store at a glance. Changes made here appear on the storefront instantly.{% endcomponent %}
+    </div>
+
+    {# ---- Stat cards ---- #}
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {% for s in stats %}
+            {% component "unfold/components/card.html" with href=s.link icon=s.icon %}
+                {% component "unfold/components/text.html" %}{{ s.label }}{% endcomponent %}
+                {% component "unfold/components/title.html" %}{{ s.value }}{% endcomponent %}
+            {% endcomponent %}
+        {% endfor %}
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+        {# ---- Products by category ---- #}
+        {% component "unfold/components/card.html" with title="Products by category" title_icon="category" %}
+            <div class="flex flex-col gap-5">
+                {% for c in category_bars %}
+                    {% component "unfold/components/progress.html" with title=c.name description=c.count value=c.percent %}{% endcomponent %}
+                {% empty %}
+                    {% component "unfold/components/text.html" %}No products yet.{% endcomponent %}
+                {% endfor %}
+            </div>
+        {% endcomponent %}
+
+        {# ---- Low stock alert ---- #}
+        {% component "unfold/components/card.html" with title="Low stock alert" title_icon="warning" %}
+            {% if low_stock %}
+                <div class="flex flex-col">
+                    {% for p in low_stock %}
+                        <a href="{{ p.link }}" class="flex items-center justify-between py-2 border-b border-base-200 last:border-b-0 dark:border-base-800 hover:text-primary-600">
+                            <span>{{ p.icon }} <strong class="font-semibold text-important">{{ p.name }}</strong></span>
+                            {% if p.stock <= 0 %}
+                                {% component "unfold/helpers/label.html" with variant="danger" text="Out of stock" %}{% endcomponent %}
+                            {% else %}
+                                {% component "unfold/helpers/label.html" with variant="warning" text=p.stock|stringformat:"d"|add:" left" %}{% endcomponent %}
+                            {% endif %}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {% component "unfold/components/text.html" %}✅ All products are well stocked.{% endcomponent %}
+            {% endif %}
+        {% endcomponent %}
+    </div>
+
+    {# ---- Orders by status ---- #}
+    <div class="grid gap-6 md:grid-cols-5">
+        {% for o in order_status %}
+            {% component "unfold/components/card.html" with size="md" href="/admin/shop/order/?status__exact="|add:o.status %}
+                <div class="flex items-center justify-between">
+                    {% component "unfold/helpers/label.html" with variant=o.variant text=o.status %}{% endcomponent %}
+                    <strong class="text-2xl font-semibold text-important">{{ o.count }}</strong>
+                </div>
+            {% endcomponent %}
+        {% endfor %}
+    </div>
+
+    {# ---- Recent orders ---- #}
+    {% component "unfold/components/card.html" with title="Recent orders" title_icon="receipt_long" %}
+        {% if has_orders %}
+            {% component "unfold/components/table.html" with table=recent_orders card_included=1 striped=1 %}{% endcomponent %}
+        {% else %}
+            {% component "unfold/components/text.html" %}No orders yet. Orders placed on the store will appear here.{% endcomponent %}
+        {% endif %}
+    {% endcomponent %}
+
+</div>
+{% endblock %}
