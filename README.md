@@ -57,8 +57,4 @@ To reset the store to the sample data: `python manage.py seed_store --reset`
 - The cart and wishlist are kept in the browser (`localStorage`).
 - At checkout the cart is sent to `/api/checkout/`. Django re-checks stock, calculates prices, delivery and total on the server, saves the order and reduces stock, all inside one database transaction.
 - Any change made in the admin appears on the storefront on the next page load.
-
 The original plain HTML/CSS/JS version (`index.html`, `style.css`, `script.js` in this folder) is kept as the design reference.
-=======
-# Haat.-website
->>>>>>> a09ed940df6b7f2bd89bfc00eab2570cbd8675b6
