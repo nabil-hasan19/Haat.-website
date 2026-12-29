@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Haat — E-Commerce Shopping Website (Django)
 
 A responsive e-commerce website built with **Django**, using **Unfold** as the admin panel / CMS.
